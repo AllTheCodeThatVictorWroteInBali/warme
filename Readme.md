@@ -21,7 +21,7 @@ cargo test -p warme-ui --features "png-snapshots baked-font" --test storybook_sn
 
 ## Core BOM (Functional Blocks)
 
-![warme breadboard](/Users/magicbox/Documents/Workspace/warme/docs/assets/images/fcd1f21b-6a39-4d7c-ad26-9ad6b1a99e3a.webp)
+![warme breadboard](docs/assets/images/fcd1f21b-6a39-4d7c-ad26-9ad6b1a99e3a.webp)
 
 | Subsystem                    | Role in Warme                                                      | Representative Part Classes                                                                                                   | Notes / Watchouts                                                                                                                                                                  |
 | ---------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
