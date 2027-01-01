@@ -80,7 +80,7 @@ cargo test -p warme-core
 
 No dev kit, sensor, or relay required.
 
-- **Button & input reducer**: Define ButtonEvent (e.g., ModeCycle, SetpointUp, SetpointDown, ClearOverride) and a pure PersistedState::apply_button(...) reducer that updates mode / base_setpoint / override_setpoint / override_expires_utc, sets sync_dirty, and returns redraw_display.
+- ✅ **Button & input reducer**: Define ButtonEvent (e.g., ModeCycle, SetpointUp, SetpointDown, ClearOverride) and a pure PersistedState::apply_button(...) reducer that updates mode / base_setpoint / override_setpoint / override_expires_utc, sets sync_dirty, and returns redraw_display.
 
 - Mocked button test suite: Unit tests for mode cycling, setpoint clamping, manual override activation/clearing, and coalescing rapid presses before persisting.
 
@@ -98,6 +98,8 @@ Break each subsystem into wire → read/drive → verify across deep sleep so yo
 
 - Buttons & Wake Path
   Wire: Connect tactile buttons to RTC-capable GPIOs with proper pull-ups/pull-downs and hardware/RC debounce as needed.
+
+- **In-RAM burst coalescing (warme-fw)**: Wake on button, apply each debounced ButtonEvent to an in-memory PersistedState copy so the user sees immediate setpoint movement, hold a short settle window (e.g., 250–500 ms after the last press), then do one NVS write and one sync-dirty evaluation for the whole burst.
 
 - Firmware: Map WakeReason::Button + debounced GPIO reads into ButtonEvent, coalesce bursts into one PersistedState snapshot, and log diffs across deep sleep.
 
