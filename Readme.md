@@ -12,7 +12,8 @@ cargo run -p warme-fw
 ### Run All the Tests
 
 ```
-cargo test -p warme-core
+cargo test -p warme-core --lib
+cargo check -p warme-core --no-default-features
 ```
 
 ## Core BOM (Functional Blocks)

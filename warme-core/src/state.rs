@@ -53,3 +53,11 @@ pub enum SyncPolicy {
     /// Force a sync (e.g., user-initiated pairing or critical alert).
     Immediate,
 }
+
+#[cfg(test)]
+mod tests {
+
+    use super::*;
+
+    
+}

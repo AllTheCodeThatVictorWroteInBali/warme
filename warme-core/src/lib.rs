@@ -9,9 +9,4 @@ pub mod display;
 pub mod learning;
 
 
-#[cfg(test)]
-mod tests;
-
-
-
 

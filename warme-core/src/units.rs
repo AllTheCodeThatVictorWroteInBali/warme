@@ -10,3 +10,12 @@ pub struct HumidityBp(pub u16);
 /// Fixed-point temperature in hundredths of a degree Celsius (e.g. 2150 = 21.50 C).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub struct TempMilliC(pub i32);
+
+
+#[cfg(test)]
+mod tests {
+
+    use super::*;
+
+    
+}

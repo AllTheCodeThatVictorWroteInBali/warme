@@ -12,3 +12,11 @@ pub struct DisplayModel {
     pub pilot_harvesting: bool,
     pub inverted: bool,
 }
+
+#[cfg(test)]
+mod tests {
+
+    use super::*;
+
+    
+}
