@@ -2,6 +2,8 @@
 
 The Source Code for the Wärme Smart Thermostat.
 
+![product image](docs/assets/images/16686419-4631-4e8b-a1e6-c92f502a7f01.webp)
+
 ## Start the App
 
 ```
