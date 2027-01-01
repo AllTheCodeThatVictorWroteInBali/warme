@@ -17,8 +17,6 @@ cargo test -p warme-core
 
 ## Core BOM (Functional Blocks)
 
-## Core BOM (Functional Blocks)
-
 | Subsystem                    | Role in Warme                                                      | Representative Part Classes                                                                                                   | Notes / Watchouts                                                                                                                                                                  |
 | ---------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **MCU & RF**                 | Runs `warme-core` + `warme-fw`, RTC wake, Wi-Fi/BLE sync           | ESP32-C3 module (e.g., ESP32-C3-MINI-1 / WROOM-02-C3) or QFN + chip antenna                                                   | Keep RTC GPIO assignments clear of strapping pins; add external flash/PSRAM only if C-wire OTA/TLS needs it.                                                                       |
