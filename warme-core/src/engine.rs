@@ -19,7 +19,6 @@ pub struct TickInput {
 pub struct SensorReading {
     pub room_temp: TempMilliC,
     pub humidity: Option<HumidityBp>,
-    pub sample_age_s: u32,
     pub captured_at: MonotonicS,
 }
 
@@ -135,9 +134,7 @@ impl ControlEngine {
 
         match next_state.mode {
             ThermostatMode::Off => {
-                if next_state.relay == RelayState::Closed
-                    && since_relay_change_s >= self.config.min_off_s
-                {
+                if next_state.relay == RelayState::Closed {
                     relay_cmd = RelayCommand::DeEnergizeHeat;
                     next_state.relay = RelayState::Open;
                     if let Some(now_utc) = input.now_utc {
@@ -247,11 +244,7 @@ pub struct ControlDecision {
 mod tests {
 
     use super::*;
-    use crate::state::{PersistedState, PowerBand, RelayState, SyncPolicy, ThermostatMode};
-    use crate::time::{MonotonicS};
-    use crate::units::{HumidityBp, TempMilliC, UnixEpochS};
-    use crate::engine::{ControlEngine, ControlConfig, TickInput, WakeReason, RelayCommand};
-
+    
     fn base_state() -> PersistedState {
         PersistedState {
             mode: ThermostatMode::Heat,
@@ -269,7 +262,6 @@ mod tests {
         SensorReading {
             room_temp: TempMilliC(temp_mc),
             humidity: Some(HumidityBp(4_500)),
-            sample_age_s: 0,
             captured_at,
         }
     }
@@ -516,6 +508,83 @@ mod tests {
         let out = engine.step(input);
 
         assert_eq!(out.sleep_for_s, engine.config.reserve_sleep_s);
+    }
+
+    #[test]
+    fn off_mode_opens_closed_relay_immediately_ignoring_min_on() {
+        let config = ControlConfig {
+            min_on_s: 300,
+            min_off_s: 300,
+            ..ControlConfig::default()
+        };
+        let engine = ControlEngine::new(config);
+
+        let mut state = base_state();
+        state.mode = ThermostatMode::Off;
+        state.relay = RelayState::Closed;
+        state.last_change_utc = Some(UnixEpochS(1_700_000_000));
+
+        // Only 10s after turn-on (well short of min_on_s), Off still opens immediately.
+        let input = make_input(
+            MonotonicS(1_010),
+            Some(UnixEpochS(1_700_000_010)),
+            18_000,
+            PowerBand::Healthy,
+            state,
+        );
+
+        let out = engine.step(input);
+
+        assert_eq!(out.relay_cmd, RelayCommand::DeEnergizeHeat);
+        assert_eq!(out.next_state.relay, RelayState::Open);
+        assert!(out.next_state.sync_dirty);
+        assert!(out.redraw_display);
+    }
+
+    #[test]
+    fn min_off_still_blocks_immediate_reclose_after_off_shutoff() {
+        let config = ControlConfig {
+            min_on_s: 300,
+            min_off_s: 300,
+            ..ControlConfig::default()
+        };
+        let engine = ControlEngine::new(config);
+
+        let mut state = base_state();
+        state.mode = ThermostatMode::Off;
+        state.relay = RelayState::Closed;
+        state.last_change_utc = Some(UnixEpochS(1_700_000_000));
+
+        let shutoff = engine.step(make_input(
+            MonotonicS(1_010),
+            Some(UnixEpochS(1_700_000_010)),
+            18_000,
+            PowerBand::Healthy,
+            state,
+        ));
+        assert_eq!(shutoff.next_state.relay, RelayState::Open);
+
+        // User/cloud switches back to Heat 30s later (before min_off_s = 300s).
+        let mut heat_state = shutoff.next_state;
+        heat_state.mode = ThermostatMode::Heat;
+        let early = engine.step(make_input(
+            MonotonicS(1_040),
+            Some(UnixEpochS(1_700_000_040)),
+            18_000,
+            PowerBand::Healthy,
+            heat_state,
+        ));
+        assert_eq!(early.next_state.relay, RelayState::Open);
+
+        // Once min_off_s has elapsed, heating can close again.
+        let later = engine.step(make_input(
+            MonotonicS(1_315),
+            Some(UnixEpochS(1_700_000_315)),
+            18_000,
+            PowerBand::Healthy,
+            early.next_state,
+        ));
+        assert_eq!(later.next_state.relay, RelayState::Closed);
     }
     
 }
