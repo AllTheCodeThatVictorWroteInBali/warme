@@ -21,6 +21,8 @@ cargo test -p warme-ui --features "png-snapshots baked-font" --test storybook_sn
 
 ## Core BOM (Functional Blocks)
 
+img(/Users/magicbox/Documents/Workspace/warme/docs/assets/images/fcd1f21b-6a39-4d7c-ad26-9ad6b1a99e3a.webp)
+
 | Subsystem                    | Role in Warme                                                      | Representative Part Classes                                                                                                   | Notes / Watchouts                                                                                                                                                                  |
 | ---------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **MCU & RF**                 | Runs `warme-core` + `warme-fw`, RTC wake, Wi-Fi/BLE sync           | ESP32-C3 module (e.g., ESP32-C3-MINI-1 / WROOM-02-C3) or QFN + chip antenna                                                   | Keep RTC GPIO assignments clear of strapping pins; add external flash/PSRAM only if C-wire OTA/TLS needs it.                                                                       |
@@ -91,7 +93,7 @@ No dev kit, sensor, or relay required.
 
 - ✅ **Guard symmetry check**: Decide and test ThermostatMode::Off shutoff timing (using min_on_s vs. min_off_s when closing a heated relay).
 
-- **Display view-model builder**: Pure DisplayModel::from_state(&PersistedState, &SensorReading, &PowerState) helper so golden-image or snapshot tests can verify UI state without a screen.
+- ✅ **Display view-model builder**: Pure DisplayModel::from_state(&PersistedState, &SensorReading, &PowerState) helper so golden-image or snapshot tests can verify UI state without a screen.
 
 - ✅ **Persistence framing traits**: Define no_std snapshot encode/decode boundaries (versioned struct layout + checksum) in warme-core so warme-fw only handles RTC/NVS I/O.
 
