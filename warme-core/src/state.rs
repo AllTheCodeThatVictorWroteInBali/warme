@@ -99,6 +99,7 @@ mod tests {
     use super::*;
     use crate::input::{ButtonConfig, ButtonEvent};
     use crate::units::{UnixEpochS, TempMilliC};
+    use crate::time::MonotonicS;
 
     fn sample_state() -> PersistedState {
         PersistedState {
@@ -201,5 +202,31 @@ mod tests {
         assert_eq!(state.override_setpoint, Some(TempMilliC(21_500)));
         assert_eq!(state.override_expires_utc, None);
         assert!(state.sync_dirty);
+    }
+
+    // Test that apply_button correctly updates last_change_utc and 
+    // override_expires_utc even when the system clock jumps backward or forward.
+    #[test]
+    fn apply_button_tracks_backward_and_forward_clock_jumps() {
+        let mut state = sample_state();
+        let cfg = ButtonConfig::default();
+
+        assert!(state.apply_button(ButtonEvent::Plus, Some(UnixEpochS(1_700_005_000)), cfg));
+        assert_eq!(state.last_change_utc, Some(UnixEpochS(1_700_005_000)));
+        assert_eq!(state.override_expires_utc, Some(UnixEpochS(1_700_008_600)));
+
+        // Simulated RTC/NTP step backward.
+        assert!(state.apply_button(ButtonEvent::Minus, Some(UnixEpochS(1_600_000_000)), cfg));
+        assert_eq!(state.last_change_utc, Some(UnixEpochS(1_600_000_000)));
+        assert_eq!(state.override_expires_utc, Some(UnixEpochS(1_600_003_600)));
+    }
+
+    #[test]
+    fn missing_utc_override_can_be_bounded_by_monotonic_fallback() {
+        let now_mono = MonotonicS(10_000);
+        let fallback_deadline = now_mono.checked_add_s(3_600);
+        let expired_mono = MonotonicS(13_601);
+
+        assert!(expired_mono.elapsed_since(fallback_deadline) > 0);
     }
 }

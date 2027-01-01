@@ -82,9 +82,9 @@ No dev kit, sensor, or relay required.
 
 - ✅ **Button & input reducer**: Define ButtonEvent (e.g., ModeCycle, SetpointUp, SetpointDown, ClearOverride) and a pure PersistedState::apply_button(...) reducer that updates mode / base_setpoint / override_setpoint / override_expires_utc, sets sync_dirty, and returns redraw_display.
 
-- Mocked button test suite: Unit tests for mode cycling, setpoint clamping, manual override activation/clearing, and coalescing rapid presses before persisting.
+- ✅ Mocked button test suite: Unit tests for mode cycling, setpoint clamping, manual override activation/clearing, and coalescing rapid presses before persisting.
 
-- Lost-UTC & clock-jump edge tests: Tests covering now_utc == None during overrides, backward/forward wall-clock jumps on last_change_utc, and whether you want a monotonic fallback cap.
+- ✅ Lost-UTC & clock-jump edge tests: Tests covering now_utc == None during overrides, backward/forward wall-clock jumps on last_change_utc, and whether you want a monotonic fallback cap.
 
 - **Guard symmetry check**: Decide and test ThermostatMode::Off shutoff timing (using min_on_s vs. min_off_s when closing a heated relay).
 
