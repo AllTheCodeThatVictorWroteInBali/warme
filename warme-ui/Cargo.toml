@@ -1,0 +1,27 @@
+[package]
+name = "warme-ui"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+warme-core = { path = "../warme-core" }
+# Add your shared layout/rasterizer crate here once chosen, e.g.:
+# embedded-graphics = { version = "0.8", optional = true }
+# Pure-Rust PNG encoder for deterministic golden/storybook snapshots in tests
+png = {version = "0.18.1", optional = true }
+# Optional if you want ergonomic snapshot diffs in host tests:
+similar = "3.3.0"
+fontdue = { version = "0.9", optional = true }
+
+
+[features]
+default = []
+# Enable when you want a library-level PNG export helper outside `cargo test`
+png-snapshots = ["dep:png"]
+bake-font = ["dep:fontdue"]
+baked-font = []
+
+[[bin]]
+name = "bake_font"
+path = "src/bake_font.rs"
+required-features = ["bake-font"]

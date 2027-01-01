@@ -14,6 +14,9 @@ cargo run -p warme-fw
 ```
 cargo test -p warme-core --lib
 cargo check -p warme-core --no-default-features
+UPDATE_GOLDENS=1 cargo test -p warme-ui --features png-snapshots
+UPDATE_GOLDENS=1 cargo test -p warme-ui --features "png-snapshots baked-font" --test storybook_snapshot
+cargo test -p warme-ui --features "png-snapshots baked-font" --test storybook_snapshot
 ```
 
 ## Core BOM (Functional Blocks)
@@ -86,11 +89,11 @@ No dev kit, sensor, or relay required.
 
 - ✅ Lost-UTC & clock-jump edge tests: Tests covering now_utc == None during overrides, backward/forward wall-clock jumps on last_change_utc, and whether you want a monotonic fallback cap.
 
-- **Guard symmetry check**: Decide and test ThermostatMode::Off shutoff timing (using min_on_s vs. min_off_s when closing a heated relay).
+- ✅ **Guard symmetry check**: Decide and test ThermostatMode::Off shutoff timing (using min_on_s vs. min_off_s when closing a heated relay).
 
 - **Display view-model builder**: Pure DisplayModel::from_state(&PersistedState, &SensorReading, &PowerState) helper so golden-image or snapshot tests can verify UI state without a screen.
 
-- **Persistence framing traits**: Define no_std snapshot encode/decode boundaries (versioned struct layout + checksum) in warme-core so warme-fw only handles RTC/NVS I/O.
+- ✅ **Persistence framing traits**: Define no_std snapshot encode/decode boundaries (versioned struct layout + checksum) in warme-core so warme-fw only handles RTC/NVS I/O.
 
 #### Phase 2: Hardware-Wired (warme-fw on ESP32-C3)
 
