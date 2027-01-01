@@ -1,0 +1,90 @@
+   0.089991792s  INFO prepare_target{force=false package_id=warme-fw v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-fw) target="warme-fw"}: cargo::core::compiler::fingerprint: fingerprint error for warme-fw v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-fw)/Check { test: false }/TargetInner { name: "warme-fw", doc: true, ..: with_path("/Users/magicbox/Documents/Workspace/warme/warme-fw/src/main.rs", Edition2024) }
+   0.090049167s  INFO prepare_target{force=false package_id=warme-fw v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-fw) target="warme-fw"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/magicbox/Documents/Workspace/warme/target/debug/.fingerprint/warme-fw-ddb2ea7fc2f4d024/bin-warme-fw`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::compile
+   6: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   7: cargo::ops::cargo_compile::compile_ws
+   8: cargo::ops::cargo_compile::compile_with_exec
+   9: cargo::ops::cargo_compile::compile
+  10: cargo::commands::check::exec
+  11: <cargo::cli::Exec>::exec
+  12: cargo::main
+  13: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  14: std::rt::lang_start::<()>::{closure#0}
+  15: std::rt::lang_start_internal
+  16: _main
+   0.108671625s  INFO prepare_target{force=false package_id=warme-fw v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-fw) target="warme-fw"}: cargo::core::compiler::fingerprint: fingerprint error for warme-fw v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-fw)/Check { test: true }/TargetInner { name: "warme-fw", doc: true, ..: with_path("/Users/magicbox/Documents/Workspace/warme/warme-fw/src/main.rs", Edition2024) }
+   0.108683167s  INFO prepare_target{force=false package_id=warme-fw v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-fw) target="warme-fw"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/magicbox/Documents/Workspace/warme/target/debug/.fingerprint/warme-fw-52f18d1ea1d9ba35/test-bin-warme-fw`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::compile
+   6: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   7: cargo::ops::cargo_compile::compile_ws
+   8: cargo::ops::cargo_compile::compile_with_exec
+   9: cargo::ops::cargo_compile::compile
+  10: cargo::commands::check::exec
+  11: <cargo::cli::Exec>::exec
+  12: cargo::main
+  13: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  14: std::rt::lang_start::<()>::{closure#0}
+  15: std::rt::lang_start_internal
+  16: _main
+   0.109425042s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="warme_ui"}: cargo::core::compiler::fingerprint: stale: changed "/Users/magicbox/Documents/Workspace/warme/warme-ui/src/display.rs"
+   0.109429000s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="warme_ui"}: cargo::core::compiler::fingerprint:           (vs) "/Users/magicbox/Documents/Workspace/warme/target/debug/.fingerprint/warme-ui-99bbd4ca06d09182/dep-lib-warme_ui"
+   0.109430375s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="warme_ui"}: cargo::core::compiler::fingerprint:                FileTime { seconds: 1798803538, nanos: 386311842 } < FileTime { seconds: 1798804190, nanos: 221831416 }
+   0.109579333s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="warme_ui"}: cargo::core::compiler::fingerprint: fingerprint dirty for warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui)/Check { test: false }/TargetInner { name_inferred: true, ..: lib_target("warme_ui", ["lib"], "/Users/magicbox/Documents/Workspace/warme/warme-ui/src/lib.rs", Edition2021) }
+   0.109597458s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="warme_ui"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleItem(ChangedFile { reference: "/Users/magicbox/Documents/Workspace/warme/target/debug/.fingerprint/warme-ui-99bbd4ca06d09182/dep-lib-warme_ui", reference_mtime: FileTime { seconds: 1798803538, nanos: 386311842 }, stale: "/Users/magicbox/Documents/Workspace/warme/warme-ui/src/display.rs", stale_mtime: FileTime { seconds: 1798804190, nanos: 221831416 } }))
+   0.110292625s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="warme_ui"}: cargo::core::compiler::fingerprint: stale: changed "/Users/magicbox/Documents/Workspace/warme/warme-ui/src/display.rs"
+   0.110295292s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="warme_ui"}: cargo::core::compiler::fingerprint:           (vs) "/Users/magicbox/Documents/Workspace/warme/target/debug/.fingerprint/warme-ui-8fb06b0620168c55/dep-test-lib-warme_ui"
+   0.110296583s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="warme_ui"}: cargo::core::compiler::fingerprint:                FileTime { seconds: 1798803538, nanos: 386340008 } < FileTime { seconds: 1798804190, nanos: 221831416 }
+   0.110452083s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="warme_ui"}: cargo::core::compiler::fingerprint: fingerprint dirty for warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui)/Check { test: true }/TargetInner { name_inferred: true, ..: lib_target("warme_ui", ["lib"], "/Users/magicbox/Documents/Workspace/warme/warme-ui/src/lib.rs", Edition2021) }
+   0.110457417s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="warme_ui"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleItem(ChangedFile { reference: "/Users/magicbox/Documents/Workspace/warme/target/debug/.fingerprint/warme-ui-8fb06b0620168c55/dep-test-lib-warme_ui", reference_mtime: FileTime { seconds: 1798803538, nanos: 386340008 }, stale: "/Users/magicbox/Documents/Workspace/warme/warme-ui/src/display.rs", stale_mtime: FileTime { seconds: 1798804190, nanos: 221831416 } }))
+   0.111187875s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="rectangles"}: cargo::core::compiler::fingerprint: fingerprint dirty for warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui)/Check { test: true }/TargetInner { kind: "test", name: "rectangles", benched: false, ..: with_path("/Users/magicbox/Documents/Workspace/warme/warme-ui/tests/rectangles.rs", Edition2021) }
+   0.111192750s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="rectangles"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleDepFingerprint { unit: UnitIndex(7) })
+   0.111320667s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="storybook_snapshot"}: cargo::core::compiler::fingerprint: fingerprint error for warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui)/Check { test: true }/TargetInner { kind: "test", name: "storybook_snapshot", benched: false, ..: with_path("/Users/magicbox/Documents/Workspace/warme/warme-ui/tests/storybook_snapshot.rs", Edition2021) }
+   0.111324875s  INFO prepare_target{force=false package_id=warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui) target="storybook_snapshot"}: cargo::core::compiler::fingerprint:     err: failed to read `/Users/magicbox/Documents/Workspace/warme/target/debug/.fingerprint/warme-ui-16c3f40813092632/test-integration-test-storybook_snapshot`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: <std::backtrace::Backtrace>::create
+   1: cargo_util::paths::read_bytes
+   2: cargo_util::paths::read
+   3: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   4: cargo::core::compiler::fingerprint::prepare_target
+   5: cargo::core::compiler::compile
+   6: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   7: cargo::ops::cargo_compile::compile_ws
+   8: cargo::ops::cargo_compile::compile_with_exec
+   9: cargo::ops::cargo_compile::compile
+  10: cargo::commands::check::exec
+  11: <cargo::cli::Exec>::exec
+  12: cargo::main
+  13: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  14: std::rt::lang_start::<()>::{closure#0}
+  15: std::rt::lang_start_internal
+  16: _main
+    Checking warme-fw v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-fw)
+    Checking warme-ui v0.1.0 (/Users/magicbox/Documents/Workspace/warme/warme-ui)
+error: could not compile `warme-fw` (bin "warme-fw") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `warme-fw` (bin "warme-fw" test) due to 1 previous error
+error: could not compile `warme-ui` (test "storybook_snapshot") due to 1 previous error

@@ -11,6 +11,13 @@ cargo run -p warme-fw
 
 ```
 
+## Launch the Server
+
+```
+export STRIPE_SECRET_KEY=sk_test_your_actual_key
+go run .
+```
+
 ### Run All the Tests
 
 ```
